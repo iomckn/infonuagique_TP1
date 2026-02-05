@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <title>IMC</title>
+</head>
+<body>
+  <h1>Calcul IMC</h1>
+
+  <p>Poids (kg) : <input id="poids" type="number" step="0.1"></p>
+  <p>Taille (m) : <input id="taille" type="number" step="0.01"></p>
+
+   <!-- Bouton qui lance la fonction calc() quand on clique -->
+  <button onclick="calc()">Calculer</button>
+
+  <p id="res"></p>
+
+  <script>
+    // Fonction appelée lors du clic sur le bouton
+    function calc() {
+        // Récupère la valeur du poids et de la taille
+      const p = parseFloat(document.getElementById("poids").value);
+      const t = parseFloat(document.getElementById("taille").value);
+      const res = document.getElementById("res");
+
+    // Vérifie si les valeurs sont invalides
+      if (!p || !t || p <= 0 || t <= 0) {
+        res.textContent = "Entrées invalides.";
+        return;
+      }
+
+      const imc = p / (t * t);
+      // Affiche l’IMC avec 2 chiffres après la virgule
+      res.textContent = "IMC = " + imc.toFixed(2);
+    }
+  </script>
+</body>
+</html>
